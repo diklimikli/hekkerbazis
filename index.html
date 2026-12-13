@@ -57,7 +57,7 @@ body{
 body>*:not(#bg-canvas):not(.ambient-glow){
   position:relative;
   z-index:1;
-  width:min(1100px,100%);
+  width:min(1140px,100%);
   margin-inline:auto;
   padding-inline:24px;
 }
@@ -76,10 +76,41 @@ main{
   flex:1;
   display:grid;
   grid-template-columns:1.05fr 1fr;
-  gap:48px;
+  gap:56px;
   align-content:center;
   padding-block:24px;
+  position:relative;
 }
+.tree-svg{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  pointer-events:none;
+  z-index:0;
+  overflow:visible;
+}
+.tree-path{
+  fill:none;
+  stroke:rgba(56,189,248,.24);
+  stroke-width:1.4;
+  transition:stroke .2s ease, stroke-width .2s ease, opacity .2s ease;
+}
+.tree-path.active{
+  stroke:var(--bl-hover);
+  stroke-width:2.2;
+  filter:drop-shadow(0 0 6px rgba(56,189,248,.45));
+}
+.tree-node{
+  fill:var(--bl);
+  opacity:.55;
+  transition:opacity .2s ease, r .2s ease;
+}
+.tree-node.active{
+  opacity:1;
+  fill:var(--bl-hover);
+}
+main>div{position:relative;z-index:1}
 h1{
   font-size:clamp(26px,min(3.5vw,5.4vh),40px);
   line-height:1.18;
@@ -129,9 +160,9 @@ button:hover,.btn:hover{border-color:var(--line-hover);background-color:rgba(22,
   border-radius:10px;
 }
 .area:last-child{margin-bottom:0}
-.area:hover{border-color:var(--bl);background-color:rgba(14,116,144,.16);transform:translateX(3px)}
+.area:hover,.area:focus-visible{border-color:var(--bl);background-color:rgba(14,116,144,.16);transform:translateX(3px)}
 .area b{display:block;color:var(--tx);font-weight:600;font-size:14.5px;margin-bottom:1px}
-.area:hover b{color:var(--bl)}
+.area:hover b,.area:focus-visible b{color:var(--bl)}
 .area span{color:var(--dim);font-size:13px;display:block}
 
 footer{
@@ -203,9 +234,13 @@ input:focus{border-color:var(--bl);outline:none}
 #st{display:block;margin-top:12px;min-height:1.4em;font-size:14px}
 
 @media(min-width:861px) and (min-height:620px){body{height:100%;overflow:hidden}main{min-height:0}}
-@media(max-width:860px){main{grid-template-columns:1fr;gap:28px}.team{grid-template-columns:1fr}}
+@media(max-width:860px){
+  main{grid-template-columns:1fr;gap:28px}
+  .tree-svg{display:none}
+  .team{grid-template-columns:1fr}
+}
 @media(prefers-reduced-motion:reduce){
-  #bg-canvas,.ambient-glow{display:none}
+  #bg-canvas,.ambient-glow,.tree-svg{display:none}
   *{animation:none!important;transition:none!important}
 }
 </style>
@@ -217,11 +252,12 @@ input:focus{border-color:var(--bl);outline:none}
   <div class="brand"><span class="dot"></span>Hekkerbázis – közösségi kibervédelmi szolgáltatás</div>
   <span class="dim">hekkerbazis.space</span>
 </header>
-<main>
+<main id="stage">
+  <svg class="tree-svg" id="tree-svg" aria-hidden="true"></svg>
 <div>
   <h1>Kibervédelmi felmérés, mentorált kivitelezés.</h1>
   <p class="lead">Tapasztalt szakemberek és mentorált pályakezdők közös munkája: gyakorlati kiberbiztonsági segítséget adunk alapítványoknak, kis- és egyéni vállalkozóknak, hogy biztonságosabban működhessenek.</p>
-  <p><button type="button" class="main" data-d="erdekel">Érdekel</button></p>
+  <p><button type="button" class="main" id="cta-erdekel" data-d="erdekel">Érdekel</button></p>
   <div class="pulse-line"></div>
 </div>
 <div>
@@ -387,6 +423,82 @@ $('#ntfy-form').onsubmit=async e=>{
     btn.disabled=false;
   }
 };
+
+// Tree graph összekötés az Érdekel gomb és a jobb oldali boxok között
+(()=>{
+  const stage=$('#stage');
+  const svg=$('#tree-svg');
+  const root=$('#cta-erdekel');
+  const areas=[...document.querySelectorAll('.area')];
+  if(!stage||!svg||!root||!areas.length)return;
+
+  function drawTree(){
+    const isDesktop=matchMedia('(min-width:861px)').matches;
+    if(!isDesktop){svg.innerHTML='';return;}
+
+    const sr=stage.getBoundingClientRect();
+    const rr=root.getBoundingClientRect();
+    const startX=rr.right-sr.left;
+    const startY=rr.top+rr.height/2-sr.top;
+
+    const targets=areas.map(el=>{
+      const r=el.getBoundingClientRect();
+      return {
+        el,
+        x:r.left-sr.left,
+        y:r.top+r.height/2-sr.top
+      };
+    });
+
+    const trunkX=startX+(targets[0].x-startX)*0.42;
+    const minY=Math.min(startY,...targets.map(t=>t.y));
+    const maxY=Math.max(startY,...targets.map(t=>t.y));
+
+    let html=`
+      <path class="tree-path" data-branch="trunk" d="M ${startX.toFixed(1)} ${startY.toFixed(1)} L ${trunkX.toFixed(1)} ${startY.toFixed(1)} M ${trunkX.toFixed(1)} ${minY.toFixed(1)} L ${trunkX.toFixed(1)} ${maxY.toFixed(1)}"></path>
+      <circle class="tree-node" data-branch="root" cx="${startX.toFixed(1)}" cy="${startY.toFixed(1)}" r="4"></circle>
+    `;
+
+    targets.forEach((t,idx)=>{
+      const bend=Math.min(28,(t.x-trunkX)*0.45);
+      const midY=t.y;
+      const d=`M ${trunkX.toFixed(1)} ${midY.toFixed(1)} L ${(t.x-bend).toFixed(1)} ${midY.toFixed(1)} Q ${t.x.toFixed(1)} ${midY.toFixed(1)} ${t.x.toFixed(1)} ${midY.toFixed(1)}`;
+      html+=`
+        <path class="tree-path" data-idx="${idx}" d="${d}"></path>
+        <circle class="tree-node" data-idx="${idx}" cx="${t.x.toFixed(1)}" cy="${midY.toFixed(1)}" r="3.5"></circle>
+      `;
+    });
+
+    svg.innerHTML=html;
+  }
+
+  function setHighlight(activeIdx){
+    svg.querySelectorAll('[data-idx]').forEach(el=>{
+      el.classList.toggle('active',activeIdx!==null&&Number(el.dataset.idx)===activeIdx);
+    });
+    const trunk=svg.querySelector('[data-branch="trunk"]');
+    const rootNode=svg.querySelector('[data-branch="root"]');
+    if(trunk)trunk.classList.toggle('active',activeIdx!==null);
+    if(rootNode)rootNode.classList.toggle('active',activeIdx!==null);
+  }
+
+  areas.forEach((el,idx)=>{
+    el.addEventListener('pointerenter',()=>setHighlight(idx));
+    el.addEventListener('pointerleave',()=>setHighlight(null));
+    el.addEventListener('focus',()=>setHighlight(idx));
+    el.addEventListener('blur',()=>setHighlight(null));
+  });
+
+  root.addEventListener('pointerenter',()=>setHighlight('all'));
+  root.addEventListener('pointerleave',()=>setHighlight(null));
+
+  const ro=new ResizeObserver(drawTree);
+  ro.observe(stage);
+  ro.observe(root);
+  areas.forEach(el=>ro.observe(el));
+  window.addEventListener('resize',drawTree,{passive:true});
+  requestAnimationFrame(drawTree);
+})();
 
 // Finom kurzorkövető fény és hálózati csomópontok
 (()=>{
