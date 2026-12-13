@@ -5,77 +5,212 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Hekkerbázis: pro bono kibervédelem</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--or:#E65100;--tx:#ddd6cf;--dim:#978d85;--line:#352b23;--p:#0b0907;box-sizing:border-box;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}
-*{box-sizing:border-box}html{height:100%}
-body{margin:0;min-height:100%;display:flex;flex-direction:column;background:#000 linear-gradient(#15110e 1px,transparent 1px) 0 0/32px 32px;color:var(--tx);font:14px/1.6 "IBM Plex Mono",ui-monospace,Consolas,monospace}
+:root{
+  color-scheme:dark;
+  --bl:#38bdf8;
+  --bl-hover:#7dd3fc;
+  --bl-soft:rgba(56,189,248,.12);
+  --bg:#0b1120;
+  --panel:#111827;
+  --card:#0f172a;
+  --tx:#f1f5f9;
+  --dim:#94a3b8;
+  --line:#1e293b;
+  --line-hover:#334155;
+  box-sizing:border-box;
+  padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px);
+}
+*{box-sizing:border-box}
+html{height:100%}
+body{
+  margin:0;
+  min-height:100%;
+  display:flex;
+  flex-direction:column;
+  background:radial-gradient(circle at 15% 15%, #132238 0%, var(--bg) 55%);
+  color:var(--tx);
+  font:15px/1.65 "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
 body>*{width:min(1100px,100%);margin-inline:auto;padding-inline:24px}
-header{display:flex;justify-content:space-between;flex-wrap:wrap;padding-block:16px;border-bottom:1px solid var(--line)}
-main{flex:1;display:grid;grid-template-columns:1.05fr 1fr;gap:48px;align-content:center;padding-block:24px}
-h1{font-size:clamp(25px,min(3.8vw,6vh),44px);line-height:1.15;letter-spacing:-.03em;margin:0 0 20px;min-height:3.45em}
-h2{font-size:19px;margin:0 0 14px;color:var(--or)}
+header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  padding-block:18px;
+  border-bottom:1px solid var(--line);
+}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:16px;letter-spacing:-.01em}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--bl);box-shadow:0 0 10px var(--bl)}
+main{
+  flex:1;
+  display:grid;
+  grid-template-columns:1.05fr 1fr;
+  gap:48px;
+  align-content:center;
+  padding-block:24px;
+}
+h1{
+  font-size:clamp(26px,min(3.6vw,5.5vh),42px);
+  line-height:1.18;
+  letter-spacing:-.025em;
+  font-weight:700;
+  margin:0 0 18px;
+}
+h2{font-size:20px;font-weight:600;margin:0 0 14px;color:var(--bl)}
+.lead{color:#cbd5e1;font-size:15.5px;margin:0 0 24px;max-width:48ch}
 .dim{color:var(--dim)}
-.scan{height:1px;background:var(--line);position:relative;overflow:hidden;margin-top:24px}
-.scan:after{content:"";position:absolute;inset:0;width:25%;background:linear-gradient(90deg,transparent,var(--or));animation:s 5s linear infinite}
-@keyframes s{from{transform:translateX(-100%)}to{transform:translateX(400%)}}
-button,.btn{font:inherit;color:var(--tx);border:1px solid var(--line);background-color:#000;padding:9px 14px;cursor:pointer;text-decoration:none;display:inline-block}
-.k{--c:transparent;background-image:linear-gradient(var(--c),var(--c)),linear-gradient(var(--c),var(--c)),linear-gradient(var(--c),var(--c)),linear-gradient(var(--c),var(--c));background-repeat:no-repeat;background-position:0 0,0 0,100% 100%,100% 100%;background-size:12px 2px,2px 12px,12px 2px,2px 12px}
-.k:hover,.k:focus-visible{--c:var(--or)}
-.main{background-color:var(--or);border-color:var(--or);color:#000;font-weight:600}.main.k:hover{--c:#fff}
-.area{display:block;width:100%;text-align:left;padding:13px 16px;margin-bottom:9px}.area:last-child{margin-bottom:0}.area b{display:block;color:var(--or)}.area span{color:var(--dim);font-size:13px}
-footer{display:flex;flex-wrap:wrap;gap:4px 22px;padding-block:14px;border-top:1px solid var(--line)}
-footer button,.link{border:0;background:none;padding:2px 0;text-decoration:underline;text-underline-offset:4px}
-.link{color:var(--or)}
-:focus-visible{outline:1px solid var(--or);outline-offset:3px}
-dialog{width:min(520px,94vw);max-height:88dvh;background:var(--p);color:var(--tx);border:1px solid var(--or);padding:24px;overflow-y:auto}
-dialog::backdrop{background:rgba(0,0,0,.85)}
-dialog[open]{animation:in .22s ease-out}@keyframes in{from{opacity:0;transform:translateY(8px)}}
-.x{float:right;margin:0 0 8px 12px}
-.box{border-left:2px solid var(--or);padding-left:12px;margin-top:14px}
+.pulse-line{height:1px;background:var(--line);position:relative;overflow:hidden;margin-top:28px;border-radius:2px}
+.pulse-line:after{content:"";position:absolute;inset:0;width:30%;background:linear-gradient(90deg,transparent,var(--bl),transparent);animation:s 6s ease-in-out infinite}
+@keyframes s{from{transform:translateX(-100%)}to{transform:translateX(350%)}}
+
+button,.btn{
+  font:inherit;
+  color:var(--tx);
+  border:1px solid var(--line);
+  background-color:var(--card);
+  padding:10px 18px;
+  border-radius:8px;
+  cursor:pointer;
+  text-decoration:none;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  transition:background-color .18s ease, border-color .18s ease, transform .15s ease;
+}
+button:hover,.btn:hover{border-color:var(--line-hover);background-color:#162033}
+.main{
+  background-color:var(--bl);
+  border-color:var(--bl);
+  color:#06121e;
+  font-weight:600;
+}
+.main:hover{background-color:var(--bl-hover);border-color:var(--bl-hover);transform:translateY(-1px)}
+
+.area{
+  display:block;
+  width:100%;
+  text-align:left;
+  padding:14px 18px;
+  margin-bottom:10px;
+  border-radius:10px;
+}
+.area:last-child{margin-bottom:0}
+.area:hover{border-color:var(--bl);background-color:var(--bl-soft);transform:translateX(3px)}
+.area b{display:block;color:var(--tx);font-weight:600;font-size:15px;margin-bottom:2px}
+.area:hover b{color:var(--bl)}
+.area span{color:var(--dim);font-size:13.5px;display:block}
+
+footer{
+  display:flex;
+  flex-wrap:wrap;
+  gap:6px 22px;
+  padding-block:16px;
+  border-top:1px solid var(--line);
+  font-size:13.5px;
+}
+footer button,.link{
+  border:0;
+  background:none;
+  padding:2px 0;
+  border-radius:0;
+  color:var(--dim);
+  text-decoration:underline;
+  text-underline-offset:4px;
+}
+footer button:hover{color:var(--tx);background:none}
+.link{color:var(--bl)}
+
+:focus-visible{outline:2px solid var(--bl);outline-offset:3px}
+
+dialog{
+  width:min(560px,94vw);
+  max-height:88dvh;
+  background:var(--panel);
+  color:var(--tx);
+  border:1px solid var(--line-hover);
+  border-radius:12px;
+  padding:26px;
+  overflow-y:auto;
+  box-shadow:0 24px 48px rgba(0,0,0,.6);
+}
+dialog::backdrop{background:rgba(6,11,22,.82);backdrop-filter:blur(3px)}
+dialog[open]{animation:in .2s ease-out}
+@keyframes in{from{opacity:0;transform:translateY(8px)}}
+.x{float:right;margin:0 0 8px 12px;padding:6px 12px;font-size:13px}
+dialog ul{padding-left:20px;margin:12px 0}
+dialog li{margin-bottom:8px;color:#cbd5e1}
+.box{
+  border-left:3px solid var(--bl);
+  background:var(--bl-soft);
+  padding:12px 14px;
+  border-radius:0 8px 8px 0;
+  margin-top:14px;
+}
 .team{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
-.member{border:1px solid var(--line);background:#000;padding:12px}
-.member b{display:block;color:var(--or)}
-.member span{color:var(--dim);font-size:13px}
-label{display:block;margin-bottom:14px}
-input{display:block;width:100%;background:#000;color:var(--tx);border:1px solid var(--line);border-radius:0;padding:9px;font:inherit;font-size:16px;margin-top:4px}
-#st{display:block;margin-top:12px;min-height:1.4em}
+.member{border:1px solid var(--line);background:var(--card);padding:14px;border-radius:8px}
+.member b{display:block;color:var(--bl);font-size:15px}
+.member span{color:var(--dim);font-size:13.5px}
+
+label{display:block;margin-bottom:14px;font-size:14px;font-weight:500}
+input{
+  display:block;
+  width:100%;
+  background:var(--bg);
+  color:var(--tx);
+  border:1px solid var(--line-hover);
+  border-radius:8px;
+  padding:10px 12px;
+  font:inherit;
+  font-size:15px;
+  margin-top:6px;
+}
+input:focus{border-color:var(--bl);outline:none}
+#st{display:block;margin-top:12px;min-height:1.4em;font-size:14px}
+
 @media(min-width:861px) and (min-height:600px){body{height:100%;overflow:hidden}main{min-height:0}}
 @media(max-width:860px){main{grid-template-columns:1fr;gap:28px}.team{grid-template-columns:1fr}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<header><b>▚ Hekkerbázis</b><span class="dim">hekkerbazis.space</span></header>
+<header>
+  <div class="brand"><span class="dot"></span>Hekkerbázis</div>
+  <span class="dim">hekkerbazis.space</span>
+</header>
 <main>
 <div>
-<h1 aria-label="Szakértelem a közösségért, kompromisszumok nélkül."><span id="type">Szakértelem a közösségért, kompromisszumok nélkül.</span></h1>
-<p>Tapasztalt szakemberek és mentorált pályakezdők közös munkája: gyakorlati kiberbiztonsági segítséget adunk alapítványoknak, kis- és egyéni vállalkozóknak, hogy biztonságosabban működhessenek.</p>
-<p><button type="button" class="main k" data-d="erdekel">Érdekel</button></p>
-<div class="scan"></div>
+  <h1>Kibervédelmi felmérés, mentorált kivitelezés.</h1>
+  <p class="lead">Tapasztalt szakemberek és mentorált pályakezdők közös munkája: gyakorlati kiberbiztonsági segítséget adunk alapítványoknak, kis- és egyéni vállalkozóknak, hogy biztonságosabban működhessenek.</p>
+  <p><button type="button" class="main" data-d="erdekel">Érdekel</button></p>
+  <div class="pulse-line"></div>
 </div>
 <div>
-<button class="area k" data-d="kik"><b>Kik vagyunk?</b><span>Szakmai háttér, mentorált működés, csapat</span></button>
-<button class="area k" data-d="cel"><b>Célunk</b><span>Társadalmi hasznosság, valódi segítség a kisebbeknek</span></button>
-<button class="area k" data-d="a1"><b>Web Pentest</b><span>Sérülékenységek és frontend hiányosságok feltérképezése</span></button>
-<button class="area k" data-d="a2"><b>Compliance</b><span>Jogi és megfelelőségi elvárások vizsgálata</span></button>
-<button class="area k" data-d="a3"><b>Awareness</b><span>Online oktatás a feltárt sebezhetőségek alapján</span></button>
+  <button class="area" data-d="kik"><b>Kik vagyunk?</b><span>Szakmai háttér, mentorált működés, csapat</span></button>
+  <button class="area" data-d="cel"><b>Célunk</b><span>Társadalmi hasznosság, valódi segítség a kisebbeknek</span></button>
+  <button class="area" data-d="a1"><b>Web Pentest</b><span>Sérülékenységek és frontend hiányosságok feltérképezése</span></button>
+  <button class="area" data-d="a2"><b>Compliance</b><span>Jogi és megfelelőségi elvárások vizsgálata</span></button>
+  <button class="area" data-d="a3"><b>Awareness</b><span>Online oktatás a feltárt sebezhetőségek alapján</span></button>
 </div>
 </main>
 <footer>
-<button data-d="roe">RoE</button>
-<button data-d="nda">NDA</button>
-<button data-d="etika">Etikai kódex</button>
-<button data-d="gdpr">Adatvédelem / GDPR</button>
-<button data-d="kave">Buy Me a Coffee</button>
+  <button data-d="roe">RoE</button>
+  <button data-d="nda">NDA</button>
+  <button data-d="etika">Etikai kódex</button>
+  <button data-d="gdpr">Adatvédelem / GDPR</button>
+  <button data-d="kave">Buy Me a Coffee</button>
 </footer>
 
 <dialog id="erdekel"><button type="button" class="x">Bezárás (Esc)</button><h2>Érdekel</h2>
-<p class="dim">Add meg a neved és az elérhetőséged, és amint lehet felvesszük veled a kapcsolatot. Az üzeneted egy titkositott csatornán keresztül érkezik hozzánk.</p>
+<p class="dim">Add meg a neved és az elérhetőséged, és hamarosan felvesszük veled a kapcsolatot.</p>
 <form id="ntfy-form">
 <label>Név<input name="nev" required autocomplete="name" placeholder="pl. Kovács Anna"></label>
-<label>Mobil vagy e-mail-cím<input name="elerhetoseg" required autocomplete="email" placeholder="pl. +40... vagy név@cég.hu"></label>
-<button type="submit" class="main k" id="send-btn">Küldés</button>
+<label>Mobil vagy e-mail-cím<input name="elerhetoseg" required autocomplete="email" placeholder="pl. +36... / +40... vagy név@cég.hu"></label>
+<button type="submit" class="main" id="send-btn">Küldés</button>
 </form>
 <span id="st" class="dim" role="status"></span>
 </dialog>
@@ -124,7 +259,7 @@ input{display:block;width:100%;background:#000;color:var(--tx);border:1px solid 
 <ul><li>Engedély nélkül semmit nem vizsgálunk.</li><li>Csak annyit teszünk, amennyi a hiba igazolásához szükséges.</li><li>A hibákat felelősen, először az érintettnek jelezzük.</li><li>Őszintén megmondjuk, mit nem vizsgáltunk. A teljes biztonságot senki sem garantálhatja.</li><li>Nem adunk el terméket, és nem keltünk félelmet.</li><li>A tanulás része a munkának, de nem mehet a megrendelő kárára.</li></ul></dialog>
 
 <dialog id="gdpr"><button class="x">Bezárás (Esc)</button><h2>Adatkezelési tájékoztató</h2><p class="dim">Tervezet, élesítés előtt kiegészítendő és jogásszal ellenőrzendő.</p>
-<ul><li><b>Adatkezelő:</b> [név, székhely/cím], info@hekkerbazis.com</li><li><b>Adatok:</b> a kapcsolatfelvétel során megadott név és elérhetőség (mobil vagy e-mail-cím).</li><li><b>Cél:</b> a megkeresés fogadása és a visszajelzés.</li><li><b>Jogalap:</b> a megrendelő kérésére, a megállapodás előtt megtett lépések, illetve jogos érdek (GDPR 6. cikk (1) b) és f)).</li><li><b>Megőrzés:</b> elutasított vagy elmaradt együttműködésnél [6 hónap].</li><li><b>Jogai:</b> hozzáférés, helyesbítés, törlés, korlátozás, tiltakozás, adathordozhatóság, valamint panasz az illetékes adatvédelmi hatóságnál.</li><li>Az oldal nem használ követő sütiket. A betűtípust a Google Fonts szolgálja ki, amely ehhez megkapja a látogató IP-címét.</li></ul></dialog>
+<ul><li><b>Adatkezelő:</b> [név, székhely/cím], info@hekkerbazis.com</li><li><b>Adatok:</b> a kapcsolatfelvétel során megadott név és elérhetőség (mobil vagy e-mail-cím).</li><li><b>Cél:</b> a megkeresés fogadása és a visszajelzés.</li><li><b>Jogalap:</b> a megrendelő kérésére, a megállapodás előtt megtett lépések, illetve jogos érdek (GDPR 6. cikk (1) b) és f)).</li><li><b>Megőrzés:</b> elutasított vagy elmaradt együttműködésnél [6 hónap].</li><li><b>Címzettek:</b> az aktív résztvevők és a publikus <code>ntfy.sh</code> <code>hekkerbazis</code> topic (a publikus topic tartalma bárki számára olvasható lehet, aki ismeri a topic nevét).</li><li><b>Jogai:</b> hozzáférés, helyesbítés, törlés, korlátozás, tiltakozás, adathordozhatóság, valamint panasz az illetékes adatvédelmi hatóságnál.</li><li>Az oldal nem használ követő sütiket. A betűtípust a Google Fonts szolgálja ki, amely ehhez megkapja a látogató IP-címét.</li></ul></dialog>
 
 <dialog id="kave"><button class="x">Bezárás (Esc)</button><h2>Buy Me a Coffee</h2><p>A segítségünk ingyenes, a támogatás teljesen önkéntes, és nem befolyásolja, kinek vagy milyen sorrendben segítünk.</p><p>Az adott hónapban befolyt összeget egységesen, egyenlő arányban osztjuk szét az abban a hónapban aktív résztvevők között.</p><p class="dim">A támogatási link hamarosan elérhető.</p></dialog>
 
@@ -132,7 +267,7 @@ input{display:block;width:100%;background:#000;color:var(--tx);border:1px solid 
 const NTFY_URL = 'https://ntfy.sh';
 const NTFY_TOPIC = 'hekkerbazis';
 
-const $=s=>document.querySelector(s),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const $=s=>document.querySelector(s);
 document.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{
   if(b.dataset.d==='erdekel'){$('#st').textContent='';$('#ntfy-form').reset();}
   $('#'+b.dataset.d).showModal();
@@ -173,8 +308,6 @@ $('#ntfy-form').onsubmit=async e=>{
     btn.disabled=false;
   }
 };
-
-if(!still){const t=$('#type'),s=t.textContent;let i=0;(function k(){t.textContent=s.slice(0,++i)+(i<s.length?'▌':'');if(i<s.length)setTimeout(k,45)})()}
 </script>
 </body>
 </html>
