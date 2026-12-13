@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Hekkerbázis</title>
+<title>Hekkerbázis: pro bono kibervédelem</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
 <style>
@@ -28,7 +28,7 @@ footer{display:flex;flex-wrap:wrap;gap:4px 22px;padding-block:14px;border-top:1p
 footer button,.link{border:0;background:none;padding:2px 0;text-decoration:underline;text-underline-offset:4px}
 .link{color:var(--or)}
 :focus-visible{outline:1px solid var(--or);outline-offset:3px}
-dialog{width:min(640px,94vw);max-height:88dvh;background:var(--p);color:var(--tx);border:1px solid var(--or);padding:24px;overflow-y:auto}
+dialog{width:min(520px,94vw);max-height:88dvh;background:var(--p);color:var(--tx);border:1px solid var(--or);padding:24px;overflow-y:auto}
 dialog::backdrop{background:rgba(0,0,0,.85)}
 dialog[open]{animation:in .22s ease-out}@keyframes in{from{opacity:0;transform:translateY(8px)}}
 .x{float:right;margin:0 0 8px 12px}
@@ -37,8 +37,9 @@ dialog[open]{animation:in .22s ease-out}@keyframes in{from{opacity:0;transform:t
 .member{border:1px solid var(--line);background:#000;padding:12px}
 .member b{display:block;color:var(--or)}
 .member span{color:var(--dim);font-size:13px}
-.em-box{border:1px solid var(--line);background:#000;padding:14px;margin:14px 0;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-.em-box b{color:var(--or);font-size:16px}
+label{display:block;margin-bottom:14px}
+input{display:block;width:100%;background:#000;color:var(--tx);border:1px solid var(--line);border-radius:0;padding:9px;font:inherit;font-size:16px;margin-top:4px}
+#st{display:block;margin-top:12px;min-height:1.4em}
 @media(min-width:861px) and (min-height:600px){body{height:100%;overflow:hidden}main{min-height:0}}
 @media(max-width:860px){main{grid-template-columns:1fr;gap:28px}.team{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
@@ -50,7 +51,7 @@ dialog[open]{animation:in .22s ease-out}@keyframes in{from{opacity:0;transform:t
 <div>
 <h1 aria-label="Gyakorlati kibervédelem, pro bono."><span id="type">Gyakorlati kibervédelem, pro bono.</span></h1>
 <p>Kibervédelmi szakemberek kis csoportja, mentorált pályakezdőkkel. Alapítványoknak, kisvállalkozásoknak és egyéni vállalkozóknak segítünk.</p>
-<p><a class="btn main k" id="cta" href="mailto:info@hekkerbazis.com?subject=Hekkerb%C3%A1zis%20%C3%A1tvizsg%C3%A1l%C3%A1s">Miről is szól?</a></p>
+<p><button type="button" class="main k" data-d="erdekel">Érdekel</button></p>
 <div class="scan"></div>
 </div>
 <div>
@@ -69,6 +70,16 @@ dialog[open]{animation:in .22s ease-out}@keyframes in{from{opacity:0;transform:t
 <button data-d="kave">Buy Me a Coffee</button>
 </footer>
 
+<dialog id="erdekel"><button type="button" class="x">Bezárás (Esc)</button><h2>Érdekel</h2>
+<p class="dim">Add meg a neved és az elérhetőséged, és jelezzük neked.</p>
+<form id="ntfy-form">
+<label>Név<input name="nev" required autocomplete="name" placeholder="pl. Kovács Anna"></label>
+<label>Mobil vagy e-mail-cím<input name="elerhetoseg" required autocomplete="email" placeholder="pl. +36... / +40... vagy név@cég.hu"></label>
+<button type="submit" class="main k" id="send-btn">Küldés</button>
+</form>
+<span id="st" class="dim" role="status"></span>
+</dialog>
+
 <dialog id="kik"><button class="x">Bezárás (Esc)</button><h2>Kik vagyunk?</h2>
 <p>Frissen végzett, szakmailag felkészült kibervédelmi szakemberek vagyunk, akik tapasztalt <b>Senior Etikus Hekker</b> közvetlen szakmai felügyelete és mentorálása mellett dolgoznak.</p>
 <ul>
@@ -85,7 +96,7 @@ dialog[open]{animation:in .22s ease-out}@keyframes in{from{opacity:0;transform:t
 
 <dialog id="cel"><button class="x">Bezárás (Esc)</button><h2>Célunk</h2>
 <p>Célunk, hogy a környezetünkben működő alapítványoknak, civil szervezeteknek, kisvállalkozásoknak és egyéni vállalkozóknak – különösen azoknak, akik a társadalom támogatásáért, gyermekekért, sérült vagy hátrányos helyzetű emberekért, illetve hajléktalanellátásban dolgoznak – olyan gyakorlati kibervédelmi segítséget adjunk, amelyhez piaci áron, nagyvállalati keretek között nem jutnának hozzá.</p>
-<p>Hiszünk abban, hogy az digitális biztonság nem kiváltság: akik másokon segítenek, azoknak is jár a védelem. Szakmai tudásunkkal szeretnénk tehermentesíteni őket, és kézzelfogható, érthető lépésekkel biztonságosabbá tenni a mindennapi működésüket.</p>
+<p>Hiszünk abban, hogy a digitális biztonság nem kiváltság: akik másokon segítenek, azoknak is jár a védelem. Szakmai tudásunkkal szeretnénk tehermentesíteni őket, és kézzelfogható, érthető lépésekkel biztonságosabbá tenni a mindennapi működésüket.</p>
 </dialog>
 
 <dialog id="a1"><button class="x">Bezárás (Esc)</button><h2>Web Pentest</h2>
@@ -103,12 +114,6 @@ dialog[open]{animation:in .22s ease-out}@keyframes in{from{opacity:0;transform:t
 <p>Online oktatást vállalunk a feltárt sebezhetőségek alapján kialakított auditból, hogy a munkavállalók képesek legyenek felismerni a sérülékenységeket, támadásokat, csalásokat.</p>
 </dialog>
 
-<dialog id="kapcs"><button class="x">Bezárás (Esc)</button><h2>Kapcsolatfelvétel</h2>
-<p>Írj nekünk röviden a szervezetedről és arról, miben segíthetünk. A vizsgálat csak a <button type="button" class="link" data-d="roe">RoE</button> és az <button type="button" class="link" data-d="nda">NDA</button> egyeztetése után indul.</p>
-<div class="em-box"><b>info@hekkerbazis.com</b><button type="button" class="main k" id="cp">Cím másolása</button></div>
-<span id="st" class="dim" role="status"></span>
-</dialog>
-
 <dialog id="roe"><button class="x">Bezárás (Esc)</button><h2>Vizsgálati keretek (RoE)</h2><p class="dim">Tervezet. A konkrét scope-ot minden vizsgálat előtt írásban rögzítjük.</p>
 <ul><li>Vizsgálat csak a jogosult írásos felhatalmazásával, a megjelölt rendszereken és időablakban indul.</li><li>Harmadik fél rendszere (pl. tárhelyszolgáltató) csak annak szabályai vagy engedélye szerint vizsgálható.</li><li>Tilos: szolgáltatásmegtagadásos (DoS) támadás, adat törlése vagy módosítása, adatok kivitele, tartós hozzáférés telepítése.</li><li>Tilos a megtévesztéses (social engineering) és a fizikai tesztelés, kivéve külön írásos megállapodással.</li><li>Kritikus hiba vagy folyamatban lévő incidens jele esetén leállunk, és azonnal szólunk.</li><li>A megrendelő bármikor, indoklás nélkül leállíthatja a vizsgálatot.</li><li>Pályakezdő résztvevő csak mentor felügyelete mellett dolgozik.</li></ul></dialog>
 
@@ -119,31 +124,53 @@ dialog[open]{animation:in .22s ease-out}@keyframes in{from{opacity:0;transform:t
 <ul><li>Engedély nélkül semmit nem vizsgálunk.</li><li>Csak annyit teszünk, amennyi a hiba igazolásához szükséges.</li><li>A hibákat felelősen, először az érintettnek jelezzük.</li><li>Őszintén megmondjuk, mit nem vizsgáltunk. A teljes biztonságot senki sem garantálhatja.</li><li>Nem adunk el terméket, és nem keltünk félelmet.</li><li>A tanulás része a munkának, de nem mehet a megrendelő kárára.</li></ul></dialog>
 
 <dialog id="gdpr"><button class="x">Bezárás (Esc)</button><h2>Adatkezelési tájékoztató</h2><p class="dim">Tervezet, élesítés előtt kiegészítendő és jogásszal ellenőrzendő.</p>
-<ul><li><b>Adatkezelő:</b> [név, székhely/cím], info@hekkerbazis.com</li><li><b>Adatok:</b> a kapcsolatfelvétel során megadott név, e-mail-cím és leírás.</li><li><b>Cél:</b> a megkeresés elbírálása és a kapcsolattartás.</li><li><b>Jogalap:</b> a megrendelő kérésére, a megállapodás előtt megtett lépések, illetve jogos érdek (GDPR 6. cikk (1) b) és f)).</li><li><b>Megőrzés:</b> elutasított vagy elmaradt együttműködésnél [6 hónap].</li><li><b>Címzettek:</b> az aktív résztvevők és az [e-mail-szolgáltató].</li><li><b>Jogai:</b> hozzáférés, helyesbítés, törlés, korlátozás, tiltakozás, adathordozhatóság, valamint panasz az illetékes adatvédelmi hatóságnál.</li><li>Az oldal nem használ követő sütiket. A betűtípust a Google Fonts szolgálja ki, amely ehhez megkapja a látogató IP-címét.</li></ul></dialog>
+<ul><li><b>Adatkezelő:</b> [név, székhely/cím], info@hekkerbazis.com</li><li><b>Adatok:</b> a kapcsolatfelvétel során megadott név és elérhetőség (mobil vagy e-mail-cím).</li><li><b>Cél:</b> a megkeresés fogadása és a visszajelzés.</li><li><b>Jogalap:</b> a megrendelő kérésére, a megállapodás előtt megtett lépések, illetve jogos érdek (GDPR 6. cikk (1) b) és f)).</li><li><b>Megőrzés:</b> elutasított vagy elmaradt együttműködésnél [6 hónap].</li><li><b>Címzettek:</b> az aktív résztvevők és a publikus `ntfy.sh` `hekkerbazis` topic (a publikus topic tartalma bárki számára olvasható lehet, aki ismeri a topic nevét).</li><li><b>Jogai:</b> hozzáférés, helyesbítés, törlés, korlátozás, tiltakozás, adathordozhatóság, valamint panasz az illetékes adatvédelmi hatóságnál.</li><li>Az oldal nem használ követő sütiket. A betűtípust a Google Fonts szolgálja ki, amely ehhez megkapja a látogató IP-címét.</li></ul></dialog>
 
 <dialog id="kave"><button class="x">Bezárás (Esc)</button><h2>Buy Me a Coffee</h2><p>A segítségünk ingyenes, a támogatás teljesen önkéntes, és nem befolyásolja, kinek vagy milyen sorrendben segítünk.</p><p>Az adott hónapban befolyt összeget egységesen, egyenlő arányban osztjuk szét az abban a hónapban aktív résztvevők között.</p><p class="dim">A támogatási link hamarosan elérhető.</p></dialog>
 
 <script>
+const NTFY_URL = 'https://ntfy.sh';
+const NTFY_TOPIC = 'hekkerbazis';
+
 const $=s=>document.querySelector(s),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
-document.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>$('#'+b.dataset.d).showModal());
+document.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{
+  if(b.dataset.d==='erdekel'){$('#st').textContent='';$('#ntfy-form').reset();}
+  $('#'+b.dataset.d).showModal();
+});
 document.querySelectorAll('.x').forEach(x=>x.onclick=()=>x.closest('dialog').close());
 document.querySelectorAll('dialog').forEach(d=>d.onclick=e=>{if(e.target===d)d.close()});
 
-const isMobile=()=>matchMedia('(max-width: 860px), (pointer: coarse)').matches;
-$('#cta').onclick=e=>{
-  if(!isMobile()){
-    e.preventDefault();
-    $('#st').textContent='';
-    $('#kapcs').showModal();
-  }
-};
+$('#ntfy-form').onsubmit=async e=>{
+  e.preventDefault();
+  const d=new FormData(e.target);
+  const nev=d.get('nev').trim();
+  const elerhetoseg=d.get('elerhetoseg').trim();
+  if(!nev||!elerhetoseg)return;
 
-$('#cp').onclick=async()=>{
+  const btn=$('#send-btn'),st=$('#st');
+  btn.disabled=true;
+  st.textContent='Küldés...';
+
+  const endpoint=`${NTFY_URL.replace(/\/+$/,'')}/${encodeURIComponent(NTFY_TOPIC)}`;
+  const payload=`Hekkerbázis – Új érdeklődés\nNév: ${nev}\nElérhetőség: ${elerhetoseg}`;
+
   try{
-    await navigator.clipboard.writeText('info@hekkerbazis.com');
-    $('#st').textContent='Vágólapra másolva.';
-  }catch(e){
-    $('#st').textContent='A másolás nem sikerült, jelöld ki kézzel.';
+    const res=await fetch(endpoint,{
+      method:'POST',
+      headers:{
+        'Title':'Hekkerbazis: erdeklodes',
+        'Tags':'shield,inbox_tray',
+        'Content-Type':'text/plain; charset=utf-8'
+      },
+      body:payload
+    });
+    if(!res.ok)throw new Error('HTTP '+res.status);
+    st.textContent='Elküldve. Hamarosan jelentkezünk.';
+    e.target.reset();
+  }catch(err){
+    st.textContent='A küldés nem sikerült. Próbáld újra később.';
+  }finally{
+    btn.disabled=false;
   }
 };
 
