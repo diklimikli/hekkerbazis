@@ -4,7 +4,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Hekkerbázis</title>
-<meta name="claude:search" content="A Hekkerbázis magyar nyelvű, egyoldalas bemutatkozó weboldala pro bono kibervédelmi segítségről. Alapítványok és kisvállalkozások jelentkezhetnek átvizsgálásra. Sötét, narancs, monospace, munkalapszerű.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
 <style>
@@ -13,7 +12,7 @@
 body{margin:0;min-height:100%;display:flex;flex-direction:column;background:#000 linear-gradient(#15110e 1px,transparent 1px) 0 0/32px 32px;color:var(--tx);font:14px/1.6 "IBM Plex Mono",ui-monospace,Consolas,monospace}
 body>*{width:min(1100px,100%);margin-inline:auto;padding-inline:24px}
 header{display:flex;justify-content:space-between;flex-wrap:wrap;padding-block:16px;border-bottom:1px solid var(--line)}
-main{flex:1;display:grid;grid-template-columns:1.1fr 1fr;gap:48px;align-content:center;padding-block:24px}
+main{flex:1;display:grid;grid-template-columns:1.05fr 1fr;gap:48px;align-content:center;padding-block:24px}
 h1{font-size:clamp(25px,min(3.8vw,6vh),44px);line-height:1.15;letter-spacing:-.03em;margin:0 0 20px;min-height:3.45em}
 h2{font-size:19px;margin:0 0 14px;color:var(--or)}
 .dim{color:var(--dim)}
@@ -24,21 +23,24 @@ button,.btn{font:inherit;color:var(--tx);border:1px solid var(--line);background
 .k{--c:transparent;background-image:linear-gradient(var(--c),var(--c)),linear-gradient(var(--c),var(--c)),linear-gradient(var(--c),var(--c)),linear-gradient(var(--c),var(--c));background-repeat:no-repeat;background-position:0 0,0 0,100% 100%,100% 100%;background-size:12px 2px,2px 12px,12px 2px,2px 12px}
 .k:hover,.k:focus-visible{--c:var(--or)}
 .main{background-color:var(--or);border-color:var(--or);color:#000;font-weight:600}.main.k:hover{--c:#fff}
-.area{display:block;width:100%;text-align:left;padding:18px;margin-bottom:12px}.area b{display:block;color:var(--or)}.area span{color:var(--dim)}
+.area{display:block;width:100%;text-align:left;padding:13px 16px;margin-bottom:9px}.area:last-child{margin-bottom:0}.area b{display:block;color:var(--or)}.area span{color:var(--dim);font-size:13px}
 footer{display:flex;flex-wrap:wrap;gap:4px 22px;padding-block:14px;border-top:1px solid var(--line)}
 footer button,.link{border:0;background:none;padding:2px 0;text-decoration:underline;text-underline-offset:4px}
 .link{color:var(--or)}
 :focus-visible{outline:1px solid var(--or);outline-offset:3px}
-dialog{width:min(640px,94vw);max-height:88dvh;background:var(--p);color:var(--tx);border:1px solid var(--or);padding:24px}
+dialog{width:min(640px,94vw);max-height:88dvh;background:var(--p);color:var(--tx);border:1px solid var(--or);padding:24px;overflow-y:auto}
 dialog::backdrop{background:rgba(0,0,0,.85)}
 dialog[open]{animation:in .22s ease-out}@keyframes in{from{opacity:0;transform:translateY(8px)}}
 .x{float:right;margin:0 0 8px 12px}
-label{display:block;margin-bottom:12px}
-input,select,textarea{display:block;width:100%;background:#000;color:var(--tx);border:1px solid var(--line);border-radius:0;padding:8px;font:inherit;font-size:16px}
-.chk{display:flex;gap:10px}.chk input{width:17px;height:17px;flex:none;margin-top:3px;accent-color:var(--or)}
-pre{white-space:pre-wrap;border-left:2px solid var(--or);padding-left:12px;font:inherit}
-@media(min-width:861px) and (min-height:560px){body{height:100%;overflow:hidden}main{min-height:0}}
-@media(max-width:860px){main{grid-template-columns:1fr;gap:28px}}
+.box{border-left:2px solid var(--or);padding-left:12px;margin-top:14px}
+.team{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.member{border:1px solid var(--line);background:#000;padding:12px}
+.member b{display:block;color:var(--or)}
+.member span{color:var(--dim);font-size:13px}
+.em-box{border:1px solid var(--line);background:#000;padding:14px;margin:14px 0;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.em-box b{color:var(--or);font-size:16px}
+@media(min-width:861px) and (min-height:600px){body{height:100%;overflow:hidden}main{min-height:0}}
+@media(max-width:860px){main{grid-template-columns:1fr;gap:28px}.team{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
 </head>
@@ -47,51 +49,104 @@ pre{white-space:pre-wrap;border-left:2px solid var(--or);padding-left:12px;font:
 <main>
 <div>
 <h1 aria-label="Gyakorlati kibervédelem, pro bono."><span id="type">Gyakorlati kibervédelem, pro bono.</span></h1>
-<p>Kibervédelmi szakemberek kis csoportja, mentorált egyetemistákkal és pályakezdőkkel. Alapítványoknak, kisvállalkozásoknak és egyéni vállalkozóknak segítünk.</p>
-<p><button class="main k" data-d="jel">Átvizsgálást kérek</button> <button class="k" id="em">info@hekkerbazis.com ⧉</button></p>
-<span id="st" class="dim" role="status"></span>
+<p>Kibervédelmi szakemberek kis csoportja, mentorált pályakezdőkkel. Alapítványoknak, kisvállalkozásoknak és egyéni vállalkozóknak segítünk.</p>
+<p><a class="btn main k" id="cta" href="mailto:info@hekkerbazis.com?subject=Hekkerb%C3%A1zis%20%C3%A1tvizsg%C3%A1l%C3%A1s">Miről is szól?</a></p>
 <div class="scan"></div>
 </div>
-<div><button class="area k" data-d="a1"><b>Web pentest</b><span>Sérülékenységek feltérképezése, pontozás, javítási javaslat</span></button><button class="area k" data-d="a2"><b>Compliance</b><span>Jogi megfelelőség átvilágítása</span></button><button class="area k" data-d="a3"><b>Awareness</b><span>Online biztonságtudatossági oktatás</span></button></div>
+<div>
+<button class="area k" data-d="kik"><b>Kik vagyunk?</b><span>Szakmai háttér, mentorált működés, csapat</span></button>
+<button class="area k" data-d="cel"><b>Célunk</b><span>Társadalmi hasznosság, valódi segítség a kisebbeknek</span></button>
+<button class="area k" data-d="a1"><b>Web Pentest</b><span>Sérülékenységek és frontend hiányosságok feltérképezése</span></button>
+<button class="area k" data-d="a2"><b>Compliance</b><span>Jogi és megfelelőségi elvárások vizsgálata</span></button>
+<button class="area k" data-d="a3"><b>Awareness</b><span>Online oktatás a feltárt sebezhetőségek alapján</span></button>
+</div>
 </main>
-<footer><button data-d="etika">Etikai kódex</button><button data-d="gdpr">Adatvédelem / GDPR</button><button data-d="kave">Buy Me a Coffee</button></footer>
-<dialog id="a1"><button class="x">Bezárás (Esc)</button><h2>Web pentest</h2><ul><li>Feltérképezzük a weboldal sérülékenységeit, egyeztetett körben, írásos felhatalmazással.</li><li>Minden hibát súlyosság szerint pontozunk (CVSS).</li><li>Javítási javaslatot adunk, sürgősség szerinti sorrendben.</li></ul></dialog>
-<dialog id="a2"><button class="x">Bezárás (Esc)</button><h2>Compliance</h2><ul><li>Átnézzük, mely adatvédelmi és kiberbiztonsági kötelezettségek érinthetik a szervezetet (pl. GDPR).</li><li>Megmutatjuk a hiányokat és a teendőket.</li><li>Ez nem jogi képviselet és nem tanúsítás.</li></ul></dialog>
-<dialog id="a3"><button class="x">Bezárás (Esc)</button><h2>Awareness: online oktatás</h2><ul><li>Online alkalom a csapatnak, közérthetően.</li><li>Adathalász levelek és csalások felismerése.</li><li>Jelszókezelés és kétlépcsős azonosítás a gyakorlatban.</li></ul></dialog>
-<dialog id="jel"><button class="x">Bezárás (Esc)</button><h2>Jelentkezés</h2>
-<form id="f">
-<label>Szervezeti forma<select name="forma" required><option value="">Válasszon…</option><option>Alapítvány</option><option>Kisvállalkozás</option><option>Egyéni vállalkozó</option></select></label>
-<label>Szervezet neve<input name="nev" required></label>
-<label>E-mail-cím<input name="email" type="email" required></label>
-<label>Scope és rövid leírás<textarea name="leiras" rows="4" required placeholder="Mit vizsgáljunk? Jelszót ne írjon ide."></textarea></label>
-<label class="chk"><input type="checkbox" required><span>Elfogadom a <button type="button" class="link" data-d="roe">RoE-t</button> és az <button type="button" class="link" data-d="nda">NDA-t</button>, és jogosult vagyok a vizsgálatot engedélyezni.</span></label>
-<button class="main k">Jelentkezés összeállítása</button>
-</form>
-<pre id="log" aria-live="polite"></pre>
-<p id="send" hidden><a class="btn main k" id="mail">Küldés e-mailben</a> <button type="button" class="k" id="cp">Szöveg másolása</button></p>
+<footer>
+<button data-d="roe">RoE</button>
+<button data-d="nda">NDA</button>
+<button data-d="etika">Etikai kódex</button>
+<button data-d="gdpr">Adatvédelem / GDPR</button>
+<button data-d="kave">Buy Me a Coffee</button>
+</footer>
+
+<dialog id="kik"><button class="x">Bezárás (Esc)</button><h2>Kik vagyunk?</h2>
+<p>Frissen végzett, szakmailag felkészült kibervédelmi szakemberek vagyunk, akik tapasztalt <b>Senior Etikus Hekker</b> közvetlen szakmai felügyelete és mentorálása mellett dolgoznak.</p>
+<ul>
+<li>Minden vizsgálat szigorúan <b>ellenőrzött környezetben</b>, folyamatos szakmai átvizsgálás mellett zajlik.</li>
+<li>A csapattagok felkészültsége előzetesen ellenőrzött, és mindenki kizárólag a saját tudásszintjéhez mért feladatokat végez.</li>
+<li>A munkát két alapvető dokumentum keretezi: a titoktartást garantáló <b>NDA</b> (Non-Disclosure Agreement – titoktartási megállapodás), valamint a vizsgálat pontos határait és tiltott műveleteit rögzítő <b>RoE</b> (Rules of Engagement – vizsgálati szabályrendszer).</li>
+</ul>
+<p class="box"><b>Minden egyes junior szakember tudásáért és tevékenységéért teljes körű szakmai felelősséget vállalunk.</b></p>
+<div class="team">
+<div class="member"><b>Kis Rúben</b><span>Senior Etikus Hekker</span></div>
+<div class="member"><b>Nagy Csongor</b><span>Junior Pentester</span></div>
+</div>
 </dialog>
+
+<dialog id="cel"><button class="x">Bezárás (Esc)</button><h2>Célunk</h2>
+<p>Célunk, hogy a környezetünkben működő alapítványoknak, civil szervezeteknek, kisvállalkozásoknak és egyéni vállalkozóknak – különösen azoknak, akik a társadalom támogatásáért, gyermekekért, sérült vagy hátrányos helyzetű emberekért, illetve hajléktalanellátásban dolgoznak – olyan gyakorlati kibervédelmi segítséget adjunk, amelyhez piaci áron, nagyvállalati keretek között nem jutnának hozzá.</p>
+<p>Hiszünk abban, hogy az digitális biztonság nem kiváltság: akik másokon segítenek, azoknak is jár a védelem. Szakmai tudásunkkal szeretnénk tehermentesíteni őket, és kézzelfogható, érthető lépésekkel biztonságosabbá tenni a mindennapi működésüket.</p>
+</dialog>
+
+<dialog id="a1"><button class="x">Bezárás (Esc)</button><h2>Web Pentest</h2>
+<p>Átnézzük a weboldalad sérülékenységeit, frontend hiányosságokat, javaslatot teszünk a javításokra, esetleg külön kérésre a feltérképezett hibákat megoldjuk.</p>
+<p class="box"><span class="dim">Eszközök amiket használni fogunk:</span><br><b>nmap, nikto, zap, burpsuite, whatweb, ffuf, nuclei, sqlmap</b></p>
+</dialog>
+
+<dialog id="a2"><button class="x">Bezárás (Esc)</button><h2>Compliance</h2>
+<p>Megnézzük, hogy a feltárt hibák milyen jogi és megfelelőségi elvárásoknak nem tesznek eleget:</p>
+<ul><li><b>GDPR</b></li><li><b>NIS2</b></li><li><b>IDOR</b> (jogosultságkezelési és hozzáférés-ellenőrzési hiányosságok)</li><li><b>DSA</b></li></ul>
+<p class="dim">A felmérés tájékoztató jellegű, nem minősül hatósági tanúsításnak vagy hivatalos jogi képviseletnek.</p>
+</dialog>
+
+<dialog id="a3"><button class="x">Bezárás (Esc)</button><h2>Awareness</h2>
+<p>Online oktatást vállalunk a feltárt sebezhetőségek alapján kialakított auditból, hogy a munkavállalók képesek legyenek felismerni a sérülékenységeket, támadásokat, csalásokat.</p>
+</dialog>
+
+<dialog id="kapcs"><button class="x">Bezárás (Esc)</button><h2>Kapcsolatfelvétel</h2>
+<p>Írj nekünk röviden a szervezetedről és arról, miben segíthetünk. A vizsgálat csak a <button type="button" class="link" data-d="roe">RoE</button> és az <button type="button" class="link" data-d="nda">NDA</button> egyeztetése után indul.</p>
+<div class="em-box"><b>info@hekkerbazis.com</b><button type="button" class="main k" id="cp">Cím másolása</button></div>
+<span id="st" class="dim" role="status"></span>
+</dialog>
+
 <dialog id="roe"><button class="x">Bezárás (Esc)</button><h2>Vizsgálati keretek (RoE)</h2><p class="dim">Tervezet. A konkrét scope-ot minden vizsgálat előtt írásban rögzítjük.</p>
 <ul><li>Vizsgálat csak a jogosult írásos felhatalmazásával, a megjelölt rendszereken és időablakban indul.</li><li>Harmadik fél rendszere (pl. tárhelyszolgáltató) csak annak szabályai vagy engedélye szerint vizsgálható.</li><li>Tilos: szolgáltatásmegtagadásos (DoS) támadás, adat törlése vagy módosítása, adatok kivitele, tartós hozzáférés telepítése.</li><li>Tilos a megtévesztéses (social engineering) és a fizikai tesztelés, kivéve külön írásos megállapodással.</li><li>Kritikus hiba vagy folyamatban lévő incidens jele esetén leállunk, és azonnal szólunk.</li><li>A megrendelő bármikor, indoklás nélkül leállíthatja a vizsgálatot.</li><li>Pályakezdő résztvevő csak mentor felügyelete mellett dolgozik.</li></ul></dialog>
+
 <dialog id="nda"><button class="x">Bezárás (Esc)</button><h2>Titoktartási nyilatkozat (NDA)</h2><p class="dim">Tervezet, az aláírt megállapodás az irányadó.</p>
 <ul><li>A vizsgálat során megismert adatokat, hibákat és üzleti információkat bizalmasan kezeljük.</li><li>Az eredményeket csak a megrendelő kijelölt kapcsolattartója kapja meg.</li><li>Harmadik félnek csak írásos hozzájárulással vagy jogszabályi kötelezettség alapján adunk át információt.</li><li>Referenciaként, névvel vagy felismerhetően, engedély nélkül nem hivatkozunk a munkára.</li><li>Minden résztvevő, a mentoráltak is, vállalja ezeket a kötelezettségeket.</li><li>A titoktartás a közös munka lezárása után is érvényes.</li></ul></dialog>
+
 <dialog id="etika"><button class="x">Bezárás (Esc)</button><h2>Etikai kódex</h2>
 <ul><li>Engedély nélkül semmit nem vizsgálunk.</li><li>Csak annyit teszünk, amennyi a hiba igazolásához szükséges.</li><li>A hibákat felelősen, először az érintettnek jelezzük.</li><li>Őszintén megmondjuk, mit nem vizsgáltunk. A teljes biztonságot senki sem garantálhatja.</li><li>Nem adunk el terméket, és nem keltünk félelmet.</li><li>A tanulás része a munkának, de nem mehet a megrendelő kárára.</li></ul></dialog>
+
 <dialog id="gdpr"><button class="x">Bezárás (Esc)</button><h2>Adatkezelési tájékoztató</h2><p class="dim">Tervezet, élesítés előtt kiegészítendő és jogásszal ellenőrzendő.</p>
-<ul><li><b>Adatkezelő:</b> [név, székhely/cím], info@hekkerbazis.com</li><li><b>Adatok:</b> szervezeti forma és név, a kapcsolattartó e-mail-címe, a leírásban megadottak.</li><li><b>Cél:</b> a jelentkezés elbírálása és a kapcsolattartás.</li><li><b>Jogalap:</b> a megrendelő kérésére, a megállapodás előtt megtett lépések, illetve jogos érdek (GDPR 6. cikk (1) b) és f)).</li><li><b>Megőrzés:</b> elutasított vagy elmaradt jelentkezésnél [6 hónap].</li><li><b>Címzettek:</b> az aktív résztvevők és az [e-mail-szolgáltató].</li><li><b>Jogai:</b> hozzáférés, helyesbítés, törlés, korlátozás, tiltakozás, adathordozhatóság, valamint panasz az illetékes adatvédelmi hatóságnál.</li><li>Az oldal nem használ követő sütiket. A betűtípust a Google Fonts szolgálja ki, amely ehhez megkapja a látogató IP-címét.</li></ul></dialog>
+<ul><li><b>Adatkezelő:</b> [név, székhely/cím], info@hekkerbazis.com</li><li><b>Adatok:</b> a kapcsolatfelvétel során megadott név, e-mail-cím és leírás.</li><li><b>Cél:</b> a megkeresés elbírálása és a kapcsolattartás.</li><li><b>Jogalap:</b> a megrendelő kérésére, a megállapodás előtt megtett lépések, illetve jogos érdek (GDPR 6. cikk (1) b) és f)).</li><li><b>Megőrzés:</b> elutasított vagy elmaradt együttműködésnél [6 hónap].</li><li><b>Címzettek:</b> az aktív résztvevők és az [e-mail-szolgáltató].</li><li><b>Jogai:</b> hozzáférés, helyesbítés, törlés, korlátozás, tiltakozás, adathordozhatóság, valamint panasz az illetékes adatvédelmi hatóságnál.</li><li>Az oldal nem használ követő sütiket. A betűtípust a Google Fonts szolgálja ki, amely ehhez megkapja a látogató IP-címét.</li></ul></dialog>
+
 <dialog id="kave"><button class="x">Bezárás (Esc)</button><h2>Buy Me a Coffee</h2><p>A segítségünk ingyenes, a támogatás teljesen önkéntes, és nem befolyásolja, kinek vagy milyen sorrendben segítünk.</p><p>Az adott hónapban befolyt összeget egységesen, egyenlő arányban osztjuk szét az abban a hónapban aktív résztvevők között.</p><p class="dim">A támogatási link hamarosan elérhető.</p></dialog>
+
 <script>
 const $=s=>document.querySelector(s),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 document.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>$('#'+b.dataset.d).showModal());
 document.querySelectorAll('.x').forEach(x=>x.onclick=()=>x.closest('dialog').close());
-async function copy(t){let m='Vágólapra másolva.';try{await navigator.clipboard.writeText(t)}catch(e){m='A másolás nem sikerült, jelölje ki kézzel.'}$('#st').textContent=m;return m}
-$('#em').onclick=()=>copy('info@hekkerbazis.com');
-let body='',timers=[];
-$('#f').onsubmit=e=>{e.preventDefault();const d=new FormData(e.target),v=k=>d.get(k).trim();
-body=`Szervezeti forma: ${v('forma')}\nNév: ${v('nev')}\nKapcsolat: ${v('email')}\n\n${v('leiras')}\n\nRoE és NDA elfogadva, a vizsgálat engedélyezésére jogosult vagyok.`;
-$('#mail').href='mailto:info@hekkerbazis.com?subject='+encodeURIComponent('Jelentkezés: '+v('nev'))+'&body='+encodeURIComponent(body);
-const log=$('#log');log.textContent='';timers.forEach(clearTimeout);
-timers=['$ jelentkezes --osszeallit','[ok] mezők kitöltve','[ok] RoE és NDA elfogadva','[!!] még nincs elküldve: küldje el e-mailben'].map((l,i)=>setTimeout(()=>{log.textContent+=l+'\n';if(i==3){$('#send').hidden=false;$('#send').scrollIntoView({block:'nearest'})}},i*250))};
-$('#cp').onclick=async()=>{const m=await copy(body);$('#log').textContent+=m+'\n'};
+document.querySelectorAll('dialog').forEach(d=>d.onclick=e=>{if(e.target===d)d.close()});
+
+const isMobile=()=>matchMedia('(max-width: 860px), (pointer: coarse)').matches;
+$('#cta').onclick=e=>{
+  if(!isMobile()){
+    e.preventDefault();
+    $('#st').textContent='';
+    $('#kapcs').showModal();
+  }
+};
+
+$('#cp').onclick=async()=>{
+  try{
+    await navigator.clipboard.writeText('info@hekkerbazis.com');
+    $('#st').textContent='Vágólapra másolva.';
+  }catch(e){
+    $('#st').textContent='A másolás nem sikerült, jelöld ki kézzel.';
+  }
+};
+
 if(!still){const t=$('#type'),s=t.textContent;let i=0;(function k(){t.textContent=s.slice(0,++i)+(i<s.length?'▌':'');if(i<s.length)setTimeout(k,45)})()}
 </script>
 </body>
