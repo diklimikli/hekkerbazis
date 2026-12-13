@@ -15,7 +15,7 @@
   --bl-soft:rgba(56,189,248,.12);
   --bg:#0b1120;
   --panel:#111827;
-  --card:rgba(15,23,42,.82);
+  --card:rgba(15,23,42,.85);
   --tx:#f1f5f9;
   --dim:#94a3b8;
   --line:rgba(51,65,85,.75);
@@ -57,7 +57,7 @@ body{
 body>*:not(#bg-canvas):not(.ambient-glow){
   position:relative;
   z-index:1;
-  width:min(1140px,100%);
+  width:min(1260px,100%);
   margin-inline:auto;
   padding-inline:24px;
 }
@@ -75,10 +75,11 @@ header{
 main{
   flex:1;
   display:grid;
-  grid-template-columns:1.05fr 1fr;
-  gap:56px;
+  grid-template-columns:1fr auto 1fr;
+  gap:36px;
+  align-items:center;
   align-content:center;
-  padding-block:24px;
+  padding-block:20px;
   position:relative;
 }
 .tree-svg{
@@ -92,7 +93,7 @@ main{
 }
 .tree-path{
   fill:none;
-  stroke:rgba(56,189,248,.24);
+  stroke:rgba(56,189,248,.22);
   stroke-width:1.4;
   transition:stroke .2s ease, stroke-width .2s ease, opacity .2s ease;
 }
@@ -103,28 +104,32 @@ main{
 }
 .tree-node{
   fill:var(--bl);
-  opacity:.55;
-  transition:opacity .2s ease, r .2s ease;
+  opacity:.5;
+  transition:opacity .2s ease, fill .2s ease;
 }
 .tree-node.active{
   opacity:1;
   fill:var(--bl-hover);
 }
 main>div{position:relative;z-index:1}
+.hub{
+  width:min(360px, 28vw);
+  text-align:center;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+}
 h1{
-  font-size:clamp(26px,min(3.5vw,5.4vh),40px);
-  line-height:1.18;
+  font-size:clamp(22px,min(2.4vw,4vh),30px);
+  line-height:1.2;
   letter-spacing:-.025em;
   font-weight:700;
-  margin:0 0 18px;
+  margin:0 0 12px;
 }
 h2{font-size:20px;font-weight:600;margin:0 0 14px;color:var(--bl)}
 h3{font-size:14.5px;font-weight:600;margin:18px 0 8px;color:#e2e8f0}
-.lead{color:#cbd5e1;font-size:15.5px;margin:0 0 24px;max-width:48ch}
+.lead{color:#cbd5e1;font-size:13.5px;line-height:1.55;margin:0 0 18px;max-width:34ch}
 .dim{color:var(--dim)}
-.pulse-line{height:1px;background:var(--line);position:relative;overflow:hidden;margin-top:28px;border-radius:2px}
-.pulse-line:after{content:"";position:absolute;inset:0;width:30%;background:linear-gradient(90deg,transparent,var(--bl),transparent);animation:s 6s ease-in-out infinite}
-@keyframes s{from{transform:translateX(-100%)}to{transform:translateX(350%)}}
 
 button,.btn{
   font:inherit;
@@ -139,31 +144,49 @@ button,.btn{
   display:inline-flex;
   align-items:center;
   justify-content:center;
-  transition:background-color .18s ease, border-color .18s ease, transform .15s ease;
+  transition:background-color .18s ease, border-color .18s ease, transform .15s ease, box-shadow .18s ease;
 }
 button:hover,.btn:hover{border-color:var(--line-hover);background-color:rgba(22,32,51,.92)}
 .main{
   background-color:var(--bl);
   border-color:var(--bl);
   color:#06121e;
-  font-weight:600;
+  font-weight:700;
+  font-size:15.5px;
+  padding:12px 28px;
+  border-radius:10px;
   backdrop-filter:none;
+  box-shadow:0 0 24px rgba(56,189,248,.22);
 }
-.main:hover{background-color:var(--bl-hover);border-color:var(--bl-hover);transform:translateY(-1px)}
+.main:hover,.main:focus-visible{
+  background-color:var(--bl-hover);
+  border-color:var(--bl-hover);
+  transform:translateY(-1px);
+  box-shadow:0 0 32px rgba(125,211,252,.45);
+}
 
+.side-col{display:flex;flex-direction:column;gap:8px}
 .area{
   display:block;
   width:100%;
   text-align:left;
-  padding:11px 16px;
-  margin-bottom:8px;
+  padding:10px 15px;
   border-radius:10px;
 }
-.area:last-child{margin-bottom:0}
-.area:hover,.area:focus-visible{border-color:var(--bl);background-color:rgba(14,116,144,.16);transform:translateX(3px)}
-.area b{display:block;color:var(--tx);font-weight:600;font-size:14.5px;margin-bottom:1px}
+.side-left .area{text-align:right}
+.side-left .area:hover,.side-left .area:focus-visible{
+  border-color:var(--bl);
+  background-color:rgba(14,116,144,.16);
+  transform:translateX(-3px);
+}
+.side-right .area:hover,.side-right .area:focus-visible{
+  border-color:var(--bl);
+  background-color:rgba(14,116,144,.16);
+  transform:translateX(3px);
+}
+.area b{display:block;color:var(--tx);font-weight:600;font-size:14px;margin-bottom:1px}
 .area:hover b,.area:focus-visible b{color:var(--bl)}
-.area span{color:var(--dim);font-size:13px;display:block}
+.area span{color:var(--dim);font-size:12.5px;line-height:1.4;display:block}
 
 footer{
   display:flex;
@@ -233,12 +256,14 @@ input{
 input:focus{border-color:var(--bl);outline:none}
 #st{display:block;margin-top:12px;min-height:1.4em;font-size:14px}
 
-@media(min-width:861px) and (min-height:620px){body{height:100%;overflow:hidden}main{min-height:0}}
-@media(max-width:860px){
-  main{grid-template-columns:1fr;gap:28px}
+@media(min-width:961px) and (min-height:620px){body{height:100%;overflow:hidden}main{min-height:0}}
+@media(max-width:960px){
+  main{grid-template-columns:1fr;gap:24px}
+  .hub{width:100%;max-width:540px;margin-inline:auto}
+  .side-left .area{text-align:left}
   .tree-svg{display:none}
-  .team{grid-template-columns:1fr}
 }
+@media(max-width:600px){.team{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){
   #bg-canvas,.ambient-glow,.tree-svg{display:none}
   *{animation:none!important;transition:none!important}
@@ -249,26 +274,30 @@ input:focus{border-color:var(--bl);outline:none}
 <canvas id="bg-canvas" aria-hidden="true"></canvas>
 <div class="ambient-glow" id="glow" aria-hidden="true"></div>
 <header>
-  <div class="brand"><span class="dot"></span>Hekkerbázis – közösségi kibervédelmi szolgáltatás</div>
-  <span class="dim">hekkerbazis.space</span>
+  <div class="brand"><span class=""></span>Hekkerbázis – közösségi kibervédelmi szolgáltatás</div>
+  <span class="dim"></span>
 </header>
 <main id="stage">
   <svg class="tree-svg" id="tree-svg" aria-hidden="true"></svg>
-<div>
-  <h1>Kibervédelmi felmérés, mentorált kivitelezés.</h1>
-  <p class="lead">Tapasztalt szakemberek és mentorált pályakezdők közös munkája: gyakorlati kiberbiztonsági segítséget adunk alapítványoknak, kis- és egyéni vállalkozóknak, hogy biztonságosabban működhessenek.</p>
-  <p><button type="button" class="main" id="cta-erdekel" data-d="erdekel">Érdekel</button></p>
-  <div class="pulse-line"></div>
-</div>
-<div>
-  <button class="area" data-d="kik"><b>Kik vagyunk?</b><span>Szakmai háttér, mentorált működés, csapat</span></button>
-  <button class="area" data-d="cel"><b>Célunk</b><span>Társadalmi hasznosság, valódi segítség a kisebbeknek</span></button>
-  <button class="area" data-d="folyamat"><b>Munkamenet és riport</b><span>A folyamat lépései és amit kézhez kapsz</span></button>
-  <button class="area" data-d="a1"><b>Web Pentest</b><span>Sérülékenységek és frontend hiányosságok feltérképezése</span></button>
-  <button class="area" data-d="a2"><b>Compliance</b><span>Jogi és megfelelőségi elvárások vizsgálata</span></button>
-  <button class="area" data-d="a3"><b>Awareness</b><span>Online oktatás a feltárt sebezhetőségek alapján</span></button>
-  <button class="area" data-d="hatarok"><b>Mit nem vállalunk?</b><span>A vizsgálati keretek és elvárások tisztázása</span></button>
-</div>
+
+  <div class="side-col side-left">
+    <button class="area" data-side="left" data-d="kik"><b>Kik vagyunk?</b><span>Szakmai háttér, mentorált működés, csapat</span></button>
+    <button class="area" data-side="left" data-d="cel"><b>Célunk</b><span>Társadalmi hasznosság, valódi segítség a kisebbeknek</span></button>
+    <button class="area" data-side="left" data-d="folyamat"><b>Munkamenet és riport</b><span>A folyamat lépései és amit kézhez kapsz</span></button>
+    <button class="area" data-side="left" data-d="a1"><b>Web Pentest</b><span>Sérülékenységek és frontend hiányosságok feltérképezése</span></button>
+  </div>
+
+  <div class="hub">
+    <h1>Kibervédelmi felmérés, mentorált kivitelezés.</h1>
+    <p class="lead">Tapasztalt szakemberek és mentorált pályakezdők közös munkája alapítványoknak, kis- és egyéni vállalkozóknak.</p>
+    <p style="margin:0"><button type="button" class="main" id="cta-erdekel" data-d="erdekel">Érdekel</button></p>
+  </div>
+
+  <div class="side-col side-right">
+    <button class="area" data-side="right" data-d="a2"><b>Compliance</b><span>Jogi és megfelelőségi elvárások vizsgálata</span></button>
+    <button class="area" data-side="right" data-d="a3"><b>Awareness</b><span>Online oktatás a feltárt sebezhetőségek alapján</span></button>
+    <button class="area" data-side="right" data-d="hatarok"><b>Mit nem vállalunk?</b><span>A vizsgálati keretek és elvárások tisztázása</span></button>
+  </div>
 </main>
 <footer>
   <button data-d="roe">RoE</button>
@@ -424,7 +453,7 @@ $('#ntfy-form').onsubmit=async e=>{
   }
 };
 
-// Tree graph összekötés az Érdekel gomb és a jobb oldali boxok között
+// Központi Érdekel gomb -> bal és jobb oldali boxok tree graph összekötése
 (()=>{
   const stage=$('#stage');
   const svg=$('#tree-svg');
@@ -433,53 +462,103 @@ $('#ntfy-form').onsubmit=async e=>{
   if(!stage||!svg||!root||!areas.length)return;
 
   function drawTree(){
-    const isDesktop=matchMedia('(min-width:861px)').matches;
+    const isDesktop=matchMedia('(min-width:961px)').matches;
     if(!isDesktop){svg.innerHTML='';return;}
 
     const sr=stage.getBoundingClientRect();
     const rr=root.getBoundingClientRect();
-    const startX=rr.right-sr.left;
-    const startY=rr.top+rr.height/2-sr.top;
+    const centerY=rr.top+rr.height/2-sr.top;
 
-    const targets=areas.map(el=>{
+    const leftItems=[];
+    const rightItems=[];
+    areas.forEach((el,idx)=>{
       const r=el.getBoundingClientRect();
-      return {
+      const item={
+        idx,
         el,
-        x:r.left-sr.left,
+        x:el.dataset.side==='left'?r.right-sr.left:r.left-sr.left,
         y:r.top+r.height/2-sr.top
       };
+      if(el.dataset.side==='left')leftItems.push(item);
+      else rightItems.push(item);
     });
 
-    const trunkX=startX+(targets[0].x-startX)*0.42;
-    const minY=Math.min(startY,...targets.map(t=>t.y));
-    const maxY=Math.max(startY,...targets.map(t=>t.y));
+    let html='';
 
-    let html=`
-      <path class="tree-path" data-branch="trunk" d="M ${startX.toFixed(1)} ${startY.toFixed(1)} L ${trunkX.toFixed(1)} ${startY.toFixed(1)} M ${trunkX.toFixed(1)} ${minY.toFixed(1)} L ${trunkX.toFixed(1)} ${maxY.toFixed(1)}"></path>
-      <circle class="tree-node" data-branch="root" cx="${startX.toFixed(1)}" cy="${startY.toFixed(1)}" r="4"></circle>
-    `;
+    if(leftItems.length){
+      const lStartX=rr.left-sr.left;
+      const lMaxX=Math.max(...leftItems.map(i=>i.x));
+      const lTrunkX=lStartX-(lStartX-lMaxX)*0.42;
+      const lMinY=Math.min(centerY,...leftItems.map(i=>i.y));
+      const lMaxY=Math.max(centerY,...leftItems.map(i=>i.y));
 
-    targets.forEach((t,idx)=>{
-      const bend=Math.min(28,(t.x-trunkX)*0.45);
-      const midY=t.y;
-      const d=`M ${trunkX.toFixed(1)} ${midY.toFixed(1)} L ${(t.x-bend).toFixed(1)} ${midY.toFixed(1)} Q ${t.x.toFixed(1)} ${midY.toFixed(1)} ${t.x.toFixed(1)} ${midY.toFixed(1)}`;
       html+=`
-        <path class="tree-path" data-idx="${idx}" d="${d}"></path>
-        <circle class="tree-node" data-idx="${idx}" cx="${t.x.toFixed(1)}" cy="${midY.toFixed(1)}" r="3.5"></circle>
+        <path class="tree-path" data-group="left" d="M ${lStartX.toFixed(1)} ${centerY.toFixed(1)} L ${lTrunkX.toFixed(1)} ${centerY.toFixed(1)} M ${lTrunkX.toFixed(1)} ${lMinY.toFixed(1)} L ${lTrunkX.toFixed(1)} ${lMaxY.toFixed(1)}"></path>
+        <circle class="tree-node" data-group="left" cx="${lStartX.toFixed(1)}" cy="${centerY.toFixed(1)}" r="4"></circle>
       `;
-    });
+
+      leftItems.forEach(it=>{
+        const bend=Math.min(26,(lTrunkX-it.x)*0.45);
+        const d=`M ${lTrunkX.toFixed(1)} ${it.y.toFixed(1)} L ${(it.x+bend).toFixed(1)} ${it.y.toFixed(1)} L ${it.x.toFixed(1)} ${it.y.toFixed(1)}`;
+        html+=`
+          <path class="tree-path" data-idx="${it.idx}" data-group="left" d="${d}"></path>
+          <circle class="tree-node" data-idx="${it.idx}" data-group="left" cx="${it.x.toFixed(1)}" cy="${it.y.toFixed(1)}" r="3.5"></circle>
+        `;
+      });
+    }
+
+    if(rightItems.length){
+      const rStartX=rr.right-sr.left;
+      const rMinX=Math.min(...rightItems.map(i=>i.x));
+      const rTrunkX=rStartX+(rMinX-rStartX)*0.42;
+      const rMinY=Math.min(centerY,...rightItems.map(i=>i.y));
+      const rMaxY=Math.max(centerY,...rightItems.map(i=>i.y));
+
+      html+=`
+        <path class="tree-path" data-group="right" d="M ${rStartX.toFixed(1)} ${centerY.toFixed(1)} L ${rTrunkX.toFixed(1)} ${centerY.toFixed(1)} M ${rTrunkX.toFixed(1)} ${rMinY.toFixed(1)} L ${rTrunkX.toFixed(1)} ${rMaxY.toFixed(1)}"></path>
+        <circle class="tree-node" data-group="right" cx="${rStartX.toFixed(1)}" cy="${centerY.toFixed(1)}" r="4"></circle>
+      `;
+
+      rightItems.forEach(it=>{
+        const bend=Math.min(26,(it.x-rTrunkX)*0.45);
+        const d=`M ${rTrunkX.toFixed(1)} ${it.y.toFixed(1)} L ${(it.x-bend).toFixed(1)} ${it.y.toFixed(1)} L ${it.x.toFixed(1)} ${it.y.toFixed(1)}`;
+        html+=`
+          <path class="tree-path" data-idx="${it.idx}" data-group="right" d="${d}"></path>
+          <circle class="tree-node" data-idx="${it.idx}" data-group="right" cx="${it.x.toFixed(1)}" cy="${it.y.toFixed(1)}" r="3.5"></circle>
+        `;
+      });
+    }
 
     svg.innerHTML=html;
   }
 
-  function setHighlight(activeIdx){
-    svg.querySelectorAll('[data-idx]').forEach(el=>{
-      el.classList.toggle('active',activeIdx!==null&&Number(el.dataset.idx)===activeIdx);
-    });
-    const trunk=svg.querySelector('[data-branch="trunk"]');
-    const rootNode=svg.querySelector('[data-branch="root"]');
-    if(trunk)trunk.classList.toggle('active',activeIdx!==null);
-    if(rootNode)rootNode.classList.toggle('active',activeIdx!==null);
+  function setHighlight(mode){
+    const allPaths=[...svg.querySelectorAll('.tree-path')];
+    const allNodes=[...svg.querySelectorAll('.tree-node')];
+
+    if(mode==='all'){
+      allPaths.forEach(el=>el.classList.add('active'));
+      allNodes.forEach(el=>el.classList.add('active'));
+      return;
+    }
+
+    allPaths.forEach(el=>el.classList.remove('active'));
+    allNodes.forEach(el=>el.classList.remove('active'));
+
+    if(typeof mode==='number'){
+      const target=areas[mode];
+      const side=target&&target.dataset.side;
+      if(side){
+        svg.querySelectorAll(`.tree-path[data-group="${side}"]`).forEach(el=>{
+          const idx=el.dataset.idx;
+          if(!idx||Number(idx)===mode)el.classList.add('active');
+        });
+        svg.querySelectorAll(`.tree-node[data-group="${side}"]`).forEach(el=>{
+          const idx=el.dataset.idx;
+          if(!idx||Number(idx)===mode)el.classList.add('active');
+        });
+      }
+    }
   }
 
   areas.forEach((el,idx)=>{
@@ -491,6 +570,8 @@ $('#ntfy-form').onsubmit=async e=>{
 
   root.addEventListener('pointerenter',()=>setHighlight('all'));
   root.addEventListener('pointerleave',()=>setHighlight(null));
+  root.addEventListener('focus',()=>setHighlight('all'));
+  root.addEventListener('blur',()=>setHighlight(null));
 
   const ro=new ResizeObserver(drawTree);
   ro.observe(stage);
